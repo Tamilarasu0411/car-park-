@@ -82,7 +82,7 @@
             <span class="eyebrow">WELCOME BACK</span>
             <h2 id="login-title">Your next spot<br />is waiting.</h2>
             <p class="login-description">Sign in to find your space and get moving.</p>
-            <p class="demo-hint">Demo access · any valid email and password works</p>
+            <p class="demo-hint">Use your Parkwise account or create one to get started.</p>
 
             <form id="login-form">
               <label for="email">Email address</label>
@@ -160,12 +160,12 @@
             <section class="stats-grid" aria-label="Parking summary">
               <article class="stat-card">
                 <div class="stat-top"><span class="stat-label">Available nearby</span><span class="stat-icon stat-icon-green"><svg viewBox="0 0 24 24" fill="none"><path d="M5 20V4h8a6 6 0 0 1 0 12H5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
-                <div class="stat-value">08 <span>spots</span></div><div class="stat-foot"><span class="trend-up">↑ 3</span> more than an hour ago</div>
+                <div class="stat-value" id="stat-available">— <span>spots</span></div><div class="stat-foot">Sample parking capacity from database</div>
                 <div class="stat-sparkline spark-green"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               </article>
               <article class="stat-card">
                 <div class="stat-top"><span class="stat-label">Your reservations</span><span class="stat-icon stat-icon-blue"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.7" /><path d="M8 3v4m8-4v4M4 10h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg></span></div>
-                <div class="stat-value" id="stat-reservations">00 <span>active</span></div><div class="stat-foot"><span class="trend-neutral">This month</span> · 4 completed</div>
+                <div class="stat-value" id="stat-reservations">00 <span>active</span></div><div class="stat-foot"><span class="trend-neutral">All time</span> · <span id="stat-completed">0</span> completed</div>
                 <div class="stat-sparkline spark-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               </article>
               <article class="stat-card">

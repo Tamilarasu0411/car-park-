@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const Parking = require("../models/Parking");
+const auth = require("../middleware/auth");
+const admin = require("../middleware/auth").admin;
+router.get("/", async (req, res, next) => { try { const query = { status: "Open" }; if (req.query.q) query.$text = { $search: String(req.query.q).slice(0, 100) }; const rows = await Parking.find(query).sort({ name: 1 }); res.json({ parking: rows, sampleData: true }); } catch (e) { next(e); } });
+router.get("/:id", async (req, res, next) => { try { const row = await Parking.findById(req.params.id); if (!row) return res.status(404).json({ error: "Parking location not found" }); res.json({ parking: row }); } catch (e) { next(e); } });
+router.post("/", auth, admin, async (req, res, next) => { try { const p = await Parking.create(req.body); res.status(201).json({ parking: p }); } catch (e) { next(e); } });
+router.put("/:id", auth, admin, async (req, res, next) => { try { const updates = {}; for (const key of ["name", "address", "location", "hourlyPrice", "totalCapacity", "availableCapacity", "facilities", "operatingHours", "status", "spaces"]) if (req.body?.[key] !== undefined) updates[key] = req.body[key]; const p = await Parking.findByIdAndUpdate(req.params.id, updates, { new: true, runValidators: true }); if (!p) return res.status(404).json({ error: "Parking location not found" }); res.json({ parking: p }); } catch (e) { next(e); } });
+router.delete("/:id", auth, admin, async (req, res, next) => { try { const p = await Parking.findByIdAndDelete(req.params.id); if (!p) return res.status(404).json({ error: "Parking location not found" }); res.json({ ok: true }); } catch (e) { next(e); } });
+module.exports = router;

@@ -1,0 +1,13 @@
+const router = require("express").Router();
+const auth = require("../middleware/auth");
+const admin = require("../middleware/auth").admin;
+const User = require("../models/User");
+const Booking = require("../models/Booking");
+const Parking = require("../models/Parking");
+router.use(auth, admin);
+router.get("/dashboard", async (_req, res, next) => { try { const [users, locations, bookings, active, capacity] = await Promise.all([User.countDocuments(), Parking.countDocuments(), Booking.countDocuments(), Booking.countDocuments({ status: "Confirmed" }), Parking.aggregate([{ $group: { _id: null, available: { $sum: "$availableCapacity" } } }])]); res.json({ users, locations, bookings, active, availableCapacity: capacity[0]?.available || 0 }); } catch (e) { next(e); } });
+router.get("/users", async (_req, res, next) => { try { res.json({ users: await User.find().select("name email phone role createdAt").sort({ createdAt: -1 }) }); } catch (e) { next(e); } });
+router.patch("/users/:id/role", async (req, res, next) => { try { if (!["User", "Admin"].includes(req.body?.role)) return res.status(400).json({ error: "Role must be User or Admin" }); if (String(req.user.id) === req.params.id && req.body.role !== "Admin") return res.status(400).json({ error: "You cannot remove your own administrator role" }); const user = await User.findByIdAndUpdate(req.params.id, { role: req.body.role }, { new: true }); if (!user) return res.status(404).json({ error: "User not found" }); res.json({ user: { id: user.id, name: user.name, email: user.email, role: user.role } }); } catch (e) { next(e); } });
+router.get("/bookings", async (_req, res, next) => { try { res.json({ bookings: await Booking.find().populate("user", "name email").populate("parking", "name").sort({ createdAt: -1 }) }); } catch (e) { next(e); } });
+router.get("/parking", async (_req, res, next) => { try { res.json({ parking: await Parking.find().sort({ name: 1 }) }); } catch (e) { next(e); } });
+module.exports = router;

@@ -1,64 +1,52 @@
-const fs = require("node:fs");
-const http = require("node:http");
+require("dotenv").config();
+const express = require("express");
+const mongoose = require("mongoose");
+const helmet = require("helmet");
+const cors = require("cors");
+const rateLimit = require("express-rate-limit");
 const path = require("node:path");
+const auth = require("./server/middleware/auth");
+const { errorHandler } = require("./server/middleware/errors");
+const authRoutes = require("./server/routes/auth");
+const parkingRoutes = require("./server/routes/parking");
+const bookingRoutes = require("./server/routes/bookings");
+const vehicleRoutes = require("./server/routes/vehicles");
+const userRoutes = require("./server/routes/users");
+const adminRoutes = require("./server/routes/admin");
 
-const root = __dirname;
-const host = "127.0.0.1";
-const port = Number(process.env.PORT || 5173);
-const contentTypes = {
-  ".css": "text/css; charset=utf-8",
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-};
-
-const server = http.createServer((request, response) => {
-  if (request.method !== "GET" && request.method !== "HEAD") {
-    response.writeHead(405, { Allow: "GET, HEAD" });
-    response.end("Method not allowed");
-    return;
-  }
-
-  let pathname;
+const app = express();
+app.use(helmet({ contentSecurityPolicy: false }));
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173", credentials: true }));
+app.use(express.json({ limit: "20kb" }));
+app.use("/api/auth", rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false }));
+app.get("/api/health", (_req, res) => res.json({ ok: true, database: mongoose.connection.readyState === 1 ? "connected" : "disconnected" }));
+app.use("/api/auth", authRoutes);
+app.use("/api/parking", parkingRoutes);
+app.use("/api/bookings", bookingRoutes);
+app.use("/api/vehicles", vehicleRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/admin", adminRoutes);
+app.get("/api/dashboard", auth, async (req, res, next) => {
   try {
-    pathname = decodeURIComponent(new URL(request.url, `http://${host}`).pathname);
-  } catch {
-    response.writeHead(400);
-    response.end("Invalid URL");
-    return;
-  }
-
-  if (pathname === "/") pathname = "/index.html";
-
-  const filePath = path.resolve(root, `.${pathname}`);
-  const relativePath = path.relative(root, filePath);
-  if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
-    response.writeHead(403);
-    response.end("Forbidden");
-    return;
-  }
-
-  fs.readFile(filePath, (error, contents) => {
-    if (error) {
-      if (error.code === "ENOENT" || error.code === "EISDIR") {
-        response.writeHead(404);
-        response.end("Not found");
-        return;
-      }
-
-      response.writeHead(500);
-      response.end("Unable to read requested file");
-      return;
-    }
-
-    response.writeHead(200, {
-      "Cache-Control": "no-store",
-      "Content-Length": contents.length,
-      "Content-Type": contentTypes[path.extname(filePath)] || "application/octet-stream",
-    });
-    response.end(request.method === "HEAD" ? undefined : contents);
-  });
+    const Booking = require("./server/models/Booking");
+    const Parking = require("./server/models/Parking");
+    const [total, active, completed, cancelled, available] = await Promise.all([
+      Booking.countDocuments({ user: req.user.id }), Booking.countDocuments({ user: req.user.id, status: "Confirmed" }),
+      Booking.countDocuments({ user: req.user.id, status: "Completed" }), Booking.countDocuments({ user: req.user.id, status: "Cancelled" }),
+      Parking.aggregate([{ $group: { _id: null, count: { $sum: "$availableCapacity" } } }]),
+    ]);
+    res.json({ total, active, completed, cancelled, available: available[0]?.count || 0 });
+  } catch (e) { next(e); }
 });
+app.use(express.static(path.join(__dirname)));
+app.use((_req, res) => res.status(404).json({ error: "Not found" }));
+app.use(errorHandler);
 
-server.listen(port, host, () => {
-  console.log(`Parkwise is running at http://${host}:${port}`);
-});
+const port = Number(process.env.PORT || 5000);
+if (require.main === module) {
+  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) { console.error("Set JWT_SECRET to at least 32 random characters."); process.exit(1); }
+  mongoose.connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/parkwise")
+    .then(() => app.listen(port, "0.0.0.0", () => console.log(`Parkwise API and web app listening on ${port}`)))
+    .catch((err) => { console.error("MongoDB connection failed:", err.message); process.exit(1); });
+}
+module.exports = app;

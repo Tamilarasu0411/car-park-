@@ -40,6 +40,15 @@ const parkingSpaces = {
 
 let activeReservation = null;
 let toastTimeout;
+let authMode = "login";
+let currentUser = null;
+
+async function api(url, options = {}) {
+  const response = await fetch(`/api${url}`, { credentials: "same-origin", headers: { "Content-Type": "application/json", ...(options.headers || {}) }, ...options });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
 
 function showToast(message) {
   toast.textContent = message;
@@ -54,8 +63,9 @@ function getDisplayName(email) {
   return username.replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
-function signIn(email) {
-  const name = getDisplayName(email);
+function signIn(user) {
+  currentUser = user;
+  const name = user.name || getDisplayName(user.email);
   const initials = name
     .split(/\s+/)
     .slice(0, 2)
@@ -96,28 +106,57 @@ function renderReservation() {
   document.querySelector("#reservation-space-rate").textContent = space.rate;
 }
 
-function reserveSpace(spaceId) {
-  if (!parkingSpaces[spaceId]) {
-    showToast("That parking spot is no longer available.");
-    return;
+async function loadBookings() {
+  const { bookings } = await api("/bookings/my");
+  const item = bookings.find((booking) => booking.status === "Confirmed");
+  activeReservation = item || null;
+  if (item) {
+    const parking = item.parking || {};
+    document.querySelector("#reservation-space-name").textContent = parking.name || "Parking location";
+    document.querySelector("#reservation-space-address").textContent = parking.address || "";
+    document.querySelector("#reservation-space-id").textContent = item.space;
+    document.querySelector("#reservation-space-rate").textContent = `₹${parking.hourlyPrice || "—"} / hr`;
+    document.querySelector("#reservation-status").textContent = "UPCOMING";
+    document.querySelector("#reservation-details").dataset.bookingId = item._id;
   }
-  if (activeReservation) {
-    showToast("Cancel your current reservation before booking another spot.");
-    return;
-  }
-
-  activeReservation = spaceId;
   renderReservation();
-  document.querySelector("#reservation-card").scrollIntoView({ behavior: "smooth", block: "center" });
-  showToast(`${parkingSpaces[spaceId].name} reserved for you.`);
+  document.querySelector("#stat-reservations").innerHTML = `${String(bookings.filter(b => b.status === "Confirmed").length).padStart(2, "0")} <span>active</span>`;
+  document.querySelector("#reservation-count").textContent = String(bookings.filter(b => b.status === "Confirmed").length);
 }
 
-loginForm.addEventListener("submit", (event) => {
+async function loadDashboardStats() {
+  const stats = await api("/dashboard");
+  document.querySelector("#stat-available").innerHTML = `${stats.available} <span>spots</span>`;
+  document.querySelector("#stat-completed").textContent = String(stats.completed);
+}
+
+async function reserveSpace(spaceId) {
+  try {
+    const [{ parking }, { vehicles }] = await Promise.all([api("/parking"), api("/vehicles/my")]);
+    const lot = parking.find((entry) => entry.spaces.some((space) => space.identifier === spaceId));
+    if (!lot) throw new Error("This sample spot is not in the connected parking database yet.");
+    if (!vehicles.length) throw new Error("Add a vehicle in My vehicles before booking. Vehicle management is available through /api/vehicles/my.");
+    const start = new Date(Date.now() + 15 * 60000);
+    const end = new Date(start.getTime() + 60 * 60000);
+    await api("/bookings", { method: "POST", body: JSON.stringify({ parkingId: lot._id, space: spaceId, vehicleId: vehicles[0]._id, startAt: start.toISOString(), endAt: end.toISOString() }) });
+    await loadBookings();
+    document.querySelector("#reservation-card").scrollIntoView({ behavior: "smooth", block: "center" });
+    showToast("Reservation confirmed for one hour.");
+  } catch (error) { showToast(error.message); }
+}
+
+loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   formMessage.textContent = "";
   if (!loginForm.reportValidity()) return;
-
-  signIn(emailInput.value.trim());
+  const payload = { email: emailInput.value.trim(), password: passwordInput.value };
+  try {
+    const { user } = authMode === "register"
+      ? await api("/auth/register", { method: "POST", body: JSON.stringify({ ...payload, name: document.querySelector("#register-name").value.trim() }) })
+      : await api("/auth/login", { method: "POST", body: JSON.stringify(payload) });
+    signIn(user);
+    await Promise.all([loadBookings(), loadDashboardStats()]);
+  } catch (error) { formMessage.textContent = error.message; }
 });
 
 document.querySelector("#password-toggle").addEventListener("click", (event) => {
@@ -134,7 +173,21 @@ document.querySelector("#forgot-link").addEventListener("click", (event) => {
 
 document.querySelector("#create-account-link").addEventListener("click", (event) => {
   event.preventDefault();
-  formMessage.textContent = "Account creation is not available in this demo.";
+  authMode = authMode === "login" ? "register" : "login";
+  let nameField = document.querySelector("#register-name-wrap");
+  if (!nameField) {
+    nameField = document.createElement("div");
+    nameField.id = "register-name-wrap";
+    nameField.innerHTML = '<label for="register-name">Full name</label><div class="input-wrap"><input id="register-name" name="name" autocomplete="name" minlength="2" /></div>';
+    loginForm.insertBefore(nameField, loginForm.firstElementChild);
+  }
+  nameField.classList.toggle("is-hidden", authMode !== "register");
+  document.querySelector("#register-name").required = authMode === "register";
+  document.querySelector("#login-title").innerHTML = authMode === "register" ? "Create your<br />Parkwise account." : "Your next spot<br />is waiting.";
+  document.querySelector(".login-description").textContent = authMode === "register" ? "Join Parkwise and reserve your parking." : "Sign in to find your space and get moving.";
+  event.currentTarget.textContent = authMode === "register" ? "Sign in" : "Create an account";
+  document.querySelector(".login-submit").firstChild.textContent = authMode === "register" ? "Create account " : "Sign in ";
+  formMessage.textContent = "";
 });
 
 document.querySelector("#google-button").addEventListener("click", () => {
@@ -156,9 +209,9 @@ document.querySelectorAll(".reserve-button, .map-marker").forEach((button) => {
 });
 
 document.querySelector("#cancel-reservation").addEventListener("click", () => {
-  activeReservation = null;
-  renderReservation();
-  showToast("Your reservation has been cancelled.");
+  const id = document.querySelector("#reservation-details").dataset.bookingId;
+  if (!id) return showToast("No active reservation to cancel.");
+  api(`/bookings/${id}/cancel`, { method: "PATCH" }).then(loadBookings).then(() => showToast("Your reservation has been cancelled.")).catch(e => showToast(e.message));
 });
 
 document.querySelectorAll(".filter-chip").forEach((button) => {
@@ -204,10 +257,12 @@ document.querySelector("#profile-button").addEventListener("click", toggleProfil
 document.querySelector("#top-avatar").addEventListener("click", toggleProfileMenu);
 
 document.querySelector("#logout-button").addEventListener("click", () => {
+  api("/auth/logout", { method: "POST" }).catch(() => {});
   profileMenu.classList.add("is-hidden");
   dashboardView.classList.add("is-hidden");
   loginView.classList.remove("is-hidden");
   activeReservation = null;
+  currentUser = null;
   renderReservation();
   loginForm.reset();
   formMessage.textContent = "";
@@ -215,6 +270,8 @@ document.querySelector("#logout-button").addEventListener("click", () => {
   document.querySelector("#password-toggle").setAttribute("aria-label", "Show password");
   emailInput.focus();
 });
+
+api("/auth/profile").then(({ user }) => { signIn(user); return Promise.all([loadBookings(), loadDashboardStats()]); }).catch(() => {});
 
 document.querySelector("#mobile-menu-button").addEventListener("click", () => {
   sidebar.classList.toggle("mobile-open");

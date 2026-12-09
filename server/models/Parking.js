@@ -1,0 +1,4 @@
+const mongoose = require("mongoose");
+const schema = new mongoose.Schema({ name: { type: String, required: true, trim: true }, address: { type: String, required: true }, location: { type: String, default: "Bengaluru, India" }, hourlyPrice: { type: Number, required: true, min: 0 }, totalCapacity: { type: Number, required: true, min: 1 }, availableCapacity: { type: Number, required: true, min: 0 }, facilities: [String], operatingHours: { type: String, default: "24 hours" }, status: { type: String, enum: ["Open", "Closed"], default: "Open" }, spaces: [{ identifier: { type: String, required: true }, covered: Boolean, evCharging: Boolean }], holds: [{ space: String, startAt: Date, endAt: Date, booking: mongoose.Schema.Types.ObjectId }] }, { timestamps: true });
+schema.index({ name: "text", address: "text" });
+module.exports = mongoose.model("Parking", schema);
