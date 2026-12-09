@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <meta
+      name="description"
+      content="Find, reserve, and manage parking with Parkwise."
+    />
+    <title>Parkwise — Smart parking, made simple</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="login-view" id="login-view" aria-labelledby="login-title">
+        <div class="login-art" aria-hidden="true">
+          <div class="art-topline">
+            <a class="brand brand-light" href="#" aria-label="Parkwise home">
+              <span class="brand-mark">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M8 24V8h8.4a6 6 0 0 1 0 12H8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M21.5 22.5 24 25l4-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span>parkwise</span>
+            </a>
+            <span class="art-caption">PARK SMARTER, EVERY DAY</span>
+          </div>
+
+          <div class="art-copy">
+            <span class="eyebrow eyebrow-light"><span class="live-dot"></span> YOUR CITY, WITHOUT THE CIRCLE</span>
+            <h1>Goodbye parking stress.<br /><span>Hello, parked.</span></h1>
+            <p>Find your spot before you get there. Book it, pull in, and get on with your day.</p>
+            <div class="art-proof">
+              <div class="avatar-stack" aria-hidden="true">
+                <span>R</span><span>A</span><span>S</span><span>P</span>
+              </div>
+              <span><strong>12k+</strong> drivers parked happier this month</span>
+            </div>
+          </div>
+
+          <div class="parking-illustration">
+            <div class="illustration-glow"></div>
+            <div class="illustration-card">
+              <div class="illustration-card-top"><span>YOUR SPOT IS READY</span><span class="mini-pulse"></span></div>
+              <div class="illustration-spot">
+                <span class="spot-p">P</span>
+                <div><strong>A 24</strong><small>2 min walk · Level 1</small></div>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="illustration-route"><span></span><i></i><i></i><i></i><span></span></div>
+              <div class="illustration-foot"><span>MG Road Parking</span><strong>₹40 / hr</strong></div>
+            </div>
+            <div class="floating-tag"><span class="tag-icon">↗</span><span><strong>8 spots</strong><small>near your destination</small></span></div>
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+          </div>
+          <div class="art-footer"><span>LESS SEARCHING. MORE LIVING.</span><span>01 — 03</span></div>
+        </div>
+
+        <div class="login-panel">
+          <div class="login-panel-top">
+            <span class="mobile-brand brand">
+              <span class="brand-mark">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M8 24V8h8.4a6 6 0 0 1 0 12H8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M21.5 22.5 24 25l4-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span><span>parkwise</span>
+            </span>
+            <p>New to Parkwise? <a href="#login-form" id="create-account-link">Create an account</a></p>
+          </div>
+
+          <div class="login-content">
+            <div class="welcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 4l8 6.5V20H4v-9.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /><path d="M9 20v-6h6v6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>
+            </div>
+            <span class="eyebrow">WELCOME BACK</span>
+            <h2 id="login-title">Your next spot<br />is waiting.</h2>
+            <p class="login-description">Sign in to find your space and get moving.</p>
+            <p class="demo-hint">Demo access · any valid email and password works</p>
+
+            <form id="login-form">
+              <label for="email">Email address</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7" /><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <input id="email" name="email" type="email" placeholder="you@example.in" autocomplete="email" required />
+              </div>
+              <div class="label-row"><label for="password">Password</label><a href="#" id="forgot-link">Forgot password?</a></div>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.7" /><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /><circle cx="12" cy="15.5" r="1" fill="currentColor" /></svg>
+                <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="4" />
+                <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7" /></svg>
+                </button>
+              </div>
+              <div class="form-options"><label class="remember-option"><input type="checkbox" checked /> <span>Keep me signed in</span></label></div>
+              <button class="button button-primary login-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="divider"><span></span><small>OR CONTINUE WITH</small><span></span></div>
+            <button class="button button-google" id="google-button" type="button"><span class="google-g" aria-hidden="true">G</span> Continue with Google</button>
+            <p class="terms-note">By continuing, you agree to our <a href="#" class="static-link">Terms of Service</a> and <a href="#" class="static-link">Privacy Policy</a>.</p>
+          </div>
+          <div class="login-panel-footer"><span>© <span id="copyright-year"></span> Parkwise Technologies</span><span><i></i> All systems operational</span></div>
+        </div>
+      </section>
+
+      <section class="dashboard-view is-hidden" id="dashboard-view" aria-label="Parking dashboard">
+        <aside class="sidebar" id="sidebar">
+          <a class="brand" href="#" aria-label="Parkwise dashboard">
+            <span class="brand-mark">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M8 24V8h8.4a6 6 0 0 1 0 12H8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M21.5 22.5 24 25l4-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span><span>parkwise</span>
+          </a>
+          <div class="sidebar-label">MENU</div>
+          <nav class="side-nav" aria-label="Main navigation">
+            <button class="nav-link active" type="button" data-nav="Overview"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.7" /><rect x="13" y="3" width="8" height="5" rx="2" stroke="currentColor" stroke-width="1.7" /><rect x="13" y="10" width="8" height="11" rx="2" stroke="currentColor" stroke-width="1.7" /><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.7" /></svg><span>Overview</span></button>
+            <button class="nav-link" type="button" data-nav="Find parking"><svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7" /></svg><span>Find parking</span><span class="nav-count">8</span></button>
+            <button class="nav-link" type="button" data-nav="My reservations"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7" /><path d="M16 3v4M8 3v4M3 10h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /><path d="m9 15 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg><span>My reservations</span><span class="nav-badge" id="reservation-count">0</span></button>
+            <button class="nav-link" type="button" data-nav="Activity"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3-8 4 16 3-8h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Activity</span></button>
+          </nav>
+          <div class="sidebar-label sidebar-label-second">PREFERENCES</div>
+          <nav class="side-nav" aria-label="Preferences">
+            <button class="nav-link" type="button" data-nav="Vehicles"><svg viewBox="0 0 24 24" fill="none"><path d="m5 11 1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M4 11h16v7H4v-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /><path d="M7 18v1m10-1v1M7 14h.01M17 14h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg><span>My vehicles</span></button>
+            <button class="nav-link" type="button" data-nav="Settings"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></svg><span>Settings</span></button>
+          </nav>
+          <div class="sidebar-spacer"></div>
+          <div class="help-card"><span class="help-icon">?</span><strong>Need a hand?</strong><p>Our team is here to help you park with ease.</p><a href="mailto:hello@parkwise.example">Get support <span>→</span></a></div>
+          <button class="profile-button" id="profile-button" type="button">
+            <span class="profile-avatar" id="profile-avatar">AS</span>
+            <span class="profile-details"><strong id="profile-name">Aarav Sharma</strong><small>Parkwise member</small></span>
+            <svg class="profile-menu-icon" viewBox="0 0 24 24" fill="none"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="profile-menu is-hidden" id="profile-menu"><button type="button" id="logout-button">Sign out <span>↗</span></button></div>
+        </aside>
+
+        <div class="dashboard-main">
+          <header class="topbar">
+            <button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></button>
+            <div class="breadcrumb"><span>Pages</span><span>/</span><strong id="breadcrumb-current">Overview</strong></div>
+            <div class="topbar-right">
+              <button class="location-button" type="button" id="location-button"><svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7" /></svg><span>Bengaluru, India</span><svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+              <button class="icon-button notification-button" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="notification-dot"></span></button>
+              <button class="top-avatar" id="top-avatar" type="button" aria-label="Open profile">AS</button>
+            </div>
+          </header>
+
+          <div class="dashboard-content">
+            <div class="welcome-row">
+              <div><span class="eyebrow" id="dashboard-date"></span><h1>Good morning, <span id="greeting-name">Aarav</span> <span class="wave">✳</span></h1><p>Ready to find your perfect parking spot?</p></div>
+              <button class="button button-primary book-top-button" type="button" id="book-top-button"><span>＋</span> Book a spot</button>
+            </div>
+
+            <section class="stats-grid" aria-label="Parking summary">
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-label">Available nearby</span><span class="stat-icon stat-icon-green"><svg viewBox="0 0 24 24" fill="none"><path d="M5 20V4h8a6 6 0 0 1 0 12H5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+                <div class="stat-value">08 <span>spots</span></div><div class="stat-foot"><span class="trend-up">↑ 3</span> more than an hour ago</div>
+                <div class="stat-sparkline spark-green"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-label">Your reservations</span><span class="stat-icon stat-icon-blue"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.7" /><path d="M8 3v4m8-4v4M4 10h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg></span></div>
+                <div class="stat-value" id="stat-reservations">00 <span>active</span></div><div class="stat-foot"><span class="trend-neutral">This month</span> · 4 completed</div>
+                <div class="stat-sparkline spark-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-label">Average hourly rate</span><span class="stat-icon stat-icon-orange"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18m5-13a3 3 0 0 0-3-3H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6h-5a3 3 0 0 1-3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg></span></div>
+                <div class="stat-value">₹45 <span>/ hr</span></div><div class="stat-foot"><span class="trend-down">↓ 12%</span> cheaper than city average</div>
+                <div class="stat-sparkline spark-orange"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+            </section>
+
+            <section class="dashboard-grid">
+              <article class="panel map-panel">
+                <div class="panel-heading"><div><h2>Parking near you</h2><p>Parking options around Bengaluru</p></div><button class="text-button" type="button" id="view-map-button">View map <span>↗</span></button></div>
+                <div class="map-area" id="map-area">
+                  <div class="map-controls"><button type="button" aria-label="Zoom in">＋</button><button type="button" aria-label="Zoom out">−</button></div>
+                  <div class="map-label map-label-one">CUBBON PARK</div><div class="map-label map-label-two">VITTAL MALLYA RD</div><div class="map-label map-label-three">MG ROAD</div>
+                  <div class="map-park park-one"></div><div class="map-park park-two"></div>
+                  <div class="map-road road-main"></div><div class="map-road road-cross"></div><div class="map-road road-diagonal"></div>
+                  <button class="map-marker marker-one" type="button" data-space="A-24" aria-label="Parking A-24, ₹40 per hour"><span>₹40</span></button>
+                  <button class="map-marker marker-two" type="button" data-space="B-12" aria-label="Parking B-12, ₹50 per hour"><span>₹50</span></button>
+                  <button class="map-marker marker-three" type="button" data-space="C-08" aria-label="Parking C-08, ₹30 per hour"><span>₹30</span></button>
+                  <button class="you-marker" type="button" aria-label="Your location"><span></span></button>
+                  <div class="map-attribution">Illustrative map · not to scale</div>
+                </div>
+                <div class="map-legend"><span><i class="legend-dot legend-available"></i> Available</span><span><i class="legend-dot legend-selected"></i> Selected</span><span><i class="legend-dot legend-you"></i> Your location</span><span class="map-updated"><i></i> Updated just now</span></div>
+              </article>
+
+              <article class="panel reservation-panel">
+                <div class="panel-heading"><div><h2>Your next reservation</h2><p>You're all set for your next trip</p></div><span class="upcoming-tag" id="reservation-status">UPCOMING</span></div>
+                <div class="reservation-card" id="reservation-card">
+                  <div class="reservation-empty" id="reservation-empty">
+                    <span class="empty-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.7" /><path d="M8 3v4m8-4v4M4 10h16m3 2h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg></span>
+                    <strong>No upcoming reservations</strong><span>Book a nearby spot and it’ll show up here.</span>
+                    <button class="button button-outline" id="empty-book-button" type="button">Find a parking spot <span>→</span></button>
+                  </div>
+                  <div class="reservation-details is-hidden" id="reservation-details">
+                    <div class="reservation-location"><span class="reservation-pin"><svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7" /></svg></span><div><strong id="reservation-space-name">MG Road Parking Hub</strong><span id="reservation-space-address">MG Road, Bengaluru, Karnataka 560001</span></div></div>
+                    <div class="reservation-meta"><div><span>SPACE</span><strong id="reservation-space-id">A-24</strong></div><div><span>STARTING</span><strong>Now</strong></div><div><span>RATE</span><strong id="reservation-space-rate">₹40 / hr</strong></div></div>
+                    <div class="reservation-actions"><span class="confirmed-label"><i></i> Confirmed</span><button class="cancel-button" id="cancel-reservation" type="button">Cancel reservation</button></div>
+                  </div>
+                </div>
+                <div class="reservation-help"><span>✦</span><p>Plans changed? Cancel anytime before your reservation starts.</p></div>
+              </article>
+            </section>
+
+            <section class="panel spots-panel">
+              <div class="panel-heading spots-heading"><div><h2>Recommended spots</h2><p>Handpicked spaces based on your location</p></div><div class="spot-filters" role="group" aria-label="Filter parking spots"><button class="filter-chip active" type="button" data-filter="all">All spots <span>3</span></button><button class="filter-chip" type="button" data-filter="covered">Covered</button><button class="filter-chip" type="button" data-filter="ev">EV charging</button></div></div>
+              <div class="spot-list" id="spot-list">
+                <article class="spot-card" data-space="A-24" data-type="covered">
+                  <div class="garage-visual garage-one"><span class="garage-symbol">P</span><span class="garage-open"><i></i> 12 spots left</span></div>
+                  <div class="spot-info"><div class="spot-title-row"><h3>MG Road Parking Hub</h3><span class="rating">★ 4.9</span></div><p class="spot-address"><svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7" /></svg>MG Road, Bengaluru <span>·</span> 2 min walk</p><div class="spot-tags"><span>Covered</span><span>24/7 access</span></div></div>
+                  <div class="spot-price"><strong>₹40<small>/hr</small></strong><button class="button button-outline reserve-button" type="button" data-space="A-24">Reserve <span>→</span></button></div>
+                </article>
+                <article class="spot-card" data-space="B-12" data-type="ev covered">
+                  <div class="garage-visual garage-two"><span class="garage-symbol">⚡</span><span class="garage-open"><i></i> 6 spots left</span></div>
+                  <div class="spot-info"><div class="spot-title-row"><h3>Church Street Parking</h3><span class="rating">★ 4.8</span></div><p class="spot-address"><svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7" /></svg>Church Street, Bengaluru <span>·</span> 4 min walk</p><div class="spot-tags"><span>Covered</span><span class="tag-ev">EV charging</span></div></div>
+                  <div class="spot-price"><strong>₹50<small>/hr</small></strong><button class="button button-outline reserve-button" type="button" data-space="B-12">Reserve <span>→</span></button></div>
+                </article>
+                <article class="spot-card" data-space="C-08" data-type="ev">
+                  <div class="garage-visual garage-three"><span class="garage-symbol">P</span><span class="garage-open"><i></i> 9 spots left</span></div>
+                  <div class="spot-info"><div class="spot-title-row"><h3>Cubbon Park Parking</h3><span class="rating">★ 4.7</span></div><p class="spot-address"><svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7" /></svg>Kasturba Road, Bengaluru <span>·</span> 5 min walk</p><div class="spot-tags"><span>EV charging</span><span>Secure</span></div></div>
+                  <div class="spot-price"><strong>₹30<small>/hr</small></strong><button class="button button-outline reserve-button" type="button" data-space="C-08">Reserve <span>→</span></button></div>
+                </article>
+              </div>
+              <div class="no-spots is-hidden" id="no-spots">No spots match that filter.</div>
+            </section>
+            <footer class="dashboard-footer"><span>Making parking the easiest part of your day.</span><span>Need help? <a href="mailto:hello@parkwise.example">Contact support</a></span></footer>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
