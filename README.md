@@ -1,11 +1,13 @@
 # Parkwise
 
-Parkwise is a parking discovery and reservation prototype. The original responsive HTML/CSS dashboard is preserved and now connects to a Node/Express API backed by MongoDB. Parking records created by the seed script are illustrative development data; availability and bookings are read from MongoDB. No payment processing, map provider, GPS feed, or Socket.IO service is configured.
+Parkwise is a parking discovery and reservation prototype. The original responsive HTML/CSS dashboard is preserved and now connects to a Node/Express API backed by MongoDB. Parking records created by the seed script are illustrative development data; availability and bookings are read from MongoDB. Google Maps is optional and requires a browser API key; geolocation requires user permission.
 
 ## Features
 
 - Email/password registration and sign-in, bcrypt password hashes, signed JWT in an HttpOnly cookie, role checks, profile update, password change, logout, and auth rate limiting.
 - Searchable parking list and administrator-only parking CRUD.
+- Optional Google Maps parking markers, directions links, and distance estimates from the user's permitted browser location.
+- Booking-specific signed QR codes for reservation entry/exit, with staff verification and single-use check-in/check-out state.
 - Per-user vehicle CRUD endpoints.
 - User-owned booking history and cancellation; server-side price calculation, input validation, and overlap prevention using MongoDB transactions and atomic parking holds.
 - Database-derived user dashboard counts and administrator overview, users, bookings, and parking read APIs.
@@ -24,12 +26,38 @@ The current visual dashboard remains a static HTML page, not React. The static p
 
 ## Requirements and setup
 
-Requires Node.js 20+ and MongoDB. Booking transactions require MongoDB running as a replica set (MongoDB Atlas qualifies); a standalone local `mongod` cannot execute multi-document transactions.
+Requires Node.js 20+ and MongoDB. Booking transactions require MongoDB running as a replica set (MongoDB Atlas qualifies); a standalone local `mongod` cannot execute multi-document transactions. The server needs a MongoDB connection string and a `JWT_SECRET` containing at least 32 characters.
+
+### Windows PowerShell
+
+Open PowerShell in the project folder (the folder containing `package.json`). Run these commands once to create the local environment file and install dependencies:
+
+```powershell
+Copy-Item .env.example .env
+npm install
+```
+
+Open `.env` and set `MONGODB_URI` to your MongoDB connection string, set `JWT_SECRET` to a unique random value of at least 32 characters, and set a strong `ADMIN_PASSWORD` before seeding. For a quick local run, you can create a secret in the current PowerShell session with:
+
+```powershell
+$env:JWT_SECRET = [guid]::NewGuid().ToString() + [guid]::NewGuid().ToString()
+```
+
+This `$env:` value lasts only for the current terminal session. For regular use, put a persistent secret in `.env` instead. Then seed the admin account and sample parking data if needed, and start the server:
+
+```powershell
+npm run seed
+npm run dev
+```
+
+Keep the terminal open while using the app. Open `http://localhost:5000` in a browser. On later runs, from the project folder, use `npm run dev` (the `.env` file is loaded automatically). Run `npm run seed` only when you need to create/promote the configured admin and insert sample parking data.
+
+### macOS/Linux
 
 ```sh
 cp .env.example .env
-# Set a unique random JWT_SECRET and a strong ADMIN_PASSWORD before seeding.
 npm install
+# Set MONGODB_URI, a unique JWT_SECRET of at least 32 characters, and ADMIN_PASSWORD in .env.
 npm run seed
 npm run dev
 ```
@@ -49,9 +77,12 @@ All responses use JSON. Errors use `{ "error": "..." }`.
 | GET | `/api/auth/profile`, `/api/users/me` | User | Current profile |
 | PUT | `/api/users/me` | User | Update name and phone |
 | PUT | `/api/users/change-password` | User | Change password |
-| GET | `/api/parking?q=...`, `/api/parking/:id` | Public | Browse open parking locations |
-| POST/PUT/DELETE | `/api/parking[/:id]` | Admin | Manage parking locations |
+| POST/PUT/DELETE | `/api/parking[/:id]` | Admin | Manage parking locations; include `coordinates: { lat, lng }` for map markers and distance estimates |
 | POST | `/api/bookings` | User | Reserve `{parkingId,space,startAt,endAt,vehicleId}` |
+| POST | `/api/bookings/:id/generate-qr` | Booking owner | Generate/display QR and booking details using a stored random access token |
+| POST | `/api/bookings/verify-entry` | Admin | Verify a QR token and atomically record vehicle entry / Parked status |
+| POST | `/api/bookings/verify-exit` | Admin | Verify prior entry, complete the booking, and release its parking hold |
+| POST | `/api/bookings/scan` | Admin | Compatibility endpoint accepting `{ qrPayload, action }` |
 | GET | `/api/bookings/my`, `/api/bookings/:id` | User/owner (or admin) | Booking history/details |
 | PATCH | `/api/bookings/:id/cancel` | Owner | Cancel a future confirmed booking |
 | GET/POST | `/api/vehicles/my`, `/api/vehicles` | User | List/add own vehicles |
@@ -62,8 +93,12 @@ All responses use JSON. Errors use `{ "error": "..." }`.
 
 ## Deployment notes
 
+Set `GOOGLE_MAPS_API_KEY` in `.env` to enable the interactive map. Enable the Maps JavaScript API in Google Cloud and restrict the browser key to the app's website origins. The map uses saved coordinates; sample Bengaluru locations have approximate built-in coordinates. The location button asks for browser permission and then displays distances and directions from the user's position.
+
+Confirmed reservations receive a cryptographically random QR token stored on the booking. The token is excluded from booking API listings and only the booking owner can request its QR image. An Admin opens My Reservations and scans via html5-qrcode or pastes the QR text; camera access requires browser permission and a secure context (HTTPS, or localhost). Entry/exit uses conditional MongoDB updates to reject duplicates. Exit completes the booking and removes its parking hold. Install dependencies with `npm install` (or `npm install html5-qrcode` if installing only the scanner package).
+
 The single process serves both the existing frontend and API, with `PORT` and `MONGODB_URI` configurable. For Render, set `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`, and `PORT`; use an Atlas replica set. If hosting the frontend separately on Vercel, configure a same-origin reverse proxy to the API or update the browser API base and CORS/cookie domain settings for the deployed origins. Deployment has not been performed or verified.
 
 ## Current limitations
 
-Socket.IO, payment processing, external maps/location services, full React migration, automated test suite, and complete CRUD screens are not included. There is no claim of production readiness until these integrations and deployment configuration are completed and exercised.
+Socket.IO, payment processing, full React migration, automated test suite, and complete CRUD screens are not included. There is no claim of production readiness until integrations and deployment configuration are exercised.

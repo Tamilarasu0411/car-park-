@@ -20,6 +20,7 @@ app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173", cre
 app.use(express.json({ limit: "20kb" }));
 app.use("/api/auth", rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false }));
 app.get("/api/health", (_req, res) => res.json({ ok: true, database: mongoose.connection.readyState === 1 ? "connected" : "disconnected" }));
+app.get("/api/config", (_req, res) => res.json({ googleMapsApiKey: process.env.GOOGLE_MAPS_API_KEY || "" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/parking", parkingRoutes);
 app.use("/api/bookings", bookingRoutes);
@@ -45,8 +46,14 @@ app.use(errorHandler);
 const port = Number(process.env.PORT || 5000);
 if (require.main === module) {
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) { console.error("Set JWT_SECRET to at least 32 random characters."); process.exit(1); }
-  mongoose.connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/parkwise")
-    .then(() => app.listen(port, "0.0.0.0", () => console.log(`Parkwise API and web app listening on ${port}`)))
+ const mongoUri = process.env.MONGODB_URI;
+
+if (!mongoUri) {
+  console.error("MONGODB_URI is missing from .env file.");
+  process.exit(1);
+}
+
+mongoose.connect(mongoUri)   .then(() => app.listen(port, "0.0.0.0", () => console.log(`Parkwise API and web app listening on ${port}`)))
     .catch((err) => { console.error("MongoDB connection failed:", err.message); process.exit(1); });
 }
 module.exports = app;
